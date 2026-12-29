@@ -2,20 +2,23 @@
 # Electricity Billing System
 
 ## Project Description
-The Electricity Billing System is a simple
-Java-based application used to calculate
-electricity bills based on units consumed.
+A Java-based Electricity Billing System that manages
+customer information and calculates electricity bills.
 
 ## Features
-- Enter customer details
-- Store customer ID and name
-- Enter electricity units
-- Calculate electricity bill
-- Display customer bill
+1. Add Customer
+2. Calculate Electricity Bill
+3. Display All Customers
+4. Update Payment Status
+5. Generate Electricity Bill Receipt
+6. Validate Customer Details
+7. Prevent Duplicate Customer IDs
 
 ## Technologies Used
 - Java
 - Object-Oriented Programming
+- ArrayList
+- Scanner
 - GitHub
 
 ## Billing Rates
@@ -23,10 +26,19 @@ electricity bills based on units consumed.
 - Next 100 units: Rs.3 per unit
 - Above 200 units: Rs.5 per unit
 
-## Project Files
+## Project Structure
 - Customer.java
 - ElectricityBill.java
 - Main.java
+- README.md
 
-## Developed For
-Java Programming Practice Project
+## How to Run
+
+Compile:
+javac Customer.java ElectricityBill.java Main.java
+
+Run:
+java Main
+
+## Developer
+Java Programming Project

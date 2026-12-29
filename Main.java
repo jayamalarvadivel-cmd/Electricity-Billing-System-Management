@@ -1,3 +1,4 @@
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Main {
@@ -6,7 +7,7 @@ public class Main {
 
         Scanner sc = new Scanner(System.in);
 
-        Customer customer = null;
+        ArrayList<Customer> customers = new ArrayList<>();
         ElectricityBill eb = new ElectricityBill();
 
         int choice;
@@ -15,7 +16,7 @@ public class Main {
             System.out.println("\n===== ELECTRICITY BILLING SYSTEM =====");
             System.out.println("1. Add Customer");
             System.out.println("2. Calculate Electricity Bill");
-            System.out.println("3. Display Customer Details");
+            System.out.println("3. Display All Customers");
             System.out.println("4. Exit");
 
             System.out.print("Enter your choice: ");
@@ -24,8 +25,6 @@ public class Main {
             switch (choice) {
 
                 case 1:
-                    sc.nextLine();
-
                     System.out.print("Enter Customer ID: ");
                     int id = sc.nextInt();
                     sc.nextLine();
@@ -36,25 +35,40 @@ public class Main {
                     System.out.print("Enter Units Consumed: ");
                     int units = sc.nextInt();
 
-                    customer = new Customer(id, name, units);
+                    customers.add(new Customer(id, name, units));
 
                     System.out.println("Customer Added Successfully!");
                     break;
 
                 case 2:
-                    if (customer != null) {
-                        double bill = eb.calculateBill(customer.unitsConsumed);
-                        System.out.println("Total Electricity Bill: Rs." + bill);
-                    } else {
-                        System.out.println("Please add customer first!");
+                    System.out.print("Enter Customer ID: ");
+                    int searchId = sc.nextInt();
+
+                    boolean found = false;
+
+                    for (Customer c : customers) {
+                        if (c.customerId == searchId) {
+                            double bill = eb.calculateBill(c.unitsConsumed);
+                            System.out.println("Customer Name: " + c.customerName);
+                            System.out.println("Total Bill: Rs." + bill);
+                            found = true;
+                            break;
+                        }
+                    }
+
+                    if (!found) {
+                        System.out.println("Customer Not Found!");
                     }
                     break;
 
                 case 3:
-                    if (customer != null) {
-                        customer.displayCustomer();
+                    if (customers.isEmpty()) {
+                        System.out.println("No Customers Available!");
                     } else {
-                        System.out.println("No customer found!");
+                        for (Customer c : customers) {
+                            c.displayCustomer();
+                            System.out.println("------------------");
+                        }
                     }
                     break;
 

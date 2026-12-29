@@ -29,11 +29,35 @@ public class Main {
                     int id = sc.nextInt();
                     sc.nextLine();
 
+                    boolean exists = false;
+
+                    for (Customer c : customers) {
+                        if (c.customerId == id) {
+                            exists = true;
+                            break;
+                        }
+                    }
+
+                    if (id <= 0 || exists) {
+                        System.out.println("Invalid or Duplicate Customer ID!");
+                        break;
+                    }
+
                     System.out.print("Enter Customer Name: ");
                     String name = sc.nextLine();
 
+                    if (name.trim().isEmpty()) {
+                        System.out.println("Name cannot be empty!");
+                        break;
+                    }
+
                     System.out.print("Enter Units Consumed: ");
                     int units = sc.nextInt();
+
+                    if (units < 0) {
+                        System.out.println("Units cannot be negative!");
+                        break;
+                    }
 
                     customers.add(new Customer(id, name, units));
 

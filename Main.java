@@ -65,25 +65,40 @@ public class Main {
                     break;
 
                 case 2:
-                    System.out.print("Enter Customer ID: ");
-                    int searchId = sc.nextInt();
+    System.out.print("Enter Customer ID: ");
+    int searchId = sc.nextInt();
 
-                    boolean found = false;
+    boolean found = false;
 
-                    for (Customer c : customers) {
-                        if (c.customerId == searchId) {
-                            double bill = eb.calculateBill(c.unitsConsumed);
-                            System.out.println("Customer Name: " + c.customerName);
-                            System.out.println("Total Bill: Rs." + bill);
-                            found = true;
-                            break;
-                        }
-                    }
+    for (Customer c : customers) {
 
-                    if (!found) {
-                        System.out.println("Customer Not Found!");
-                    }
-                    break;
+        if (c.customerId == searchId) {
+
+            double bill = eb.calculateBill(c.unitsConsumed);
+
+            System.out.println("\n================================");
+            System.out.println("       ELECTRICITY BILL");
+            System.out.println("================================");
+
+            System.out.println("Customer ID   : " + c.customerId);
+            System.out.println("Customer Name : " + c.customerName);
+            System.out.println("Units Consumed: " + c.unitsConsumed);
+
+            System.out.println("--------------------------------");
+            System.out.println("Total Amount  : Rs." + bill);
+            System.out.println("================================");
+            System.out.println("       Thank You!");
+            System.out.println("================================");
+
+            found = true;
+            break;
+        }
+    }
+
+    if (!found) {
+        System.out.println("Customer Not Found!");
+    }
+    break;
 
                 case 3:
                     if (customers.isEmpty()) {
